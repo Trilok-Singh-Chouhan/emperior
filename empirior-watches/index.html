@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empirior Watches — Iconic Silhouettes. Unapologetic Value.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <!-- Tactile SVG Film Grain -->
+  <div class="film-grain"></div>
+
+  <!-- Ambient Champagne-Gold Light Orbs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+
+  <!-- Loading Screen -->
+  <div class="page-loader" id="page-loader">
+    <div data-live-watch="loader" data-size="140"></div>
+    <span class="loader-label">Calibrating Movement</span>
+  </div>
+
+  <!-- Announcement Strip -->
+  <div class="announcement-bar">
+    Use code <strong>EMPIRIOR10</strong> for 10% off your first timepiece • Insured Express Delivery &amp; COD across India
+  </div>
+
+  <!-- Sticky Frosted Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">EMPIRIOR<span>.</span></a>
+
+      <div class="search-bar-wrap">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="global-search" class="input-field" placeholder="Search Submariner, Royal Octagon, Chronograph, SKU..." />
+      </div>
+
+      <nav class="header-nav">
+        <a href="#catalog" class="nav-link hairline-hover active">Catalog</a>
+        <a href="#craftsmanship" class="nav-link hairline-hover">Craftsmanship</a>
+        <a href="checkout.html" class="nav-link hairline-hover">Checkout</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon" title="Wishlist" aria-label="Wishlist">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span class="counter-badge" data-wishlist-count style="display:none;">0</span>
+        </button>
+        <button class="btn-icon" data-open-cart title="Open Cart Vault" aria-label="Cart">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="counter-badge" data-cart-count style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal revealed">
+        <div class="hero-eyebrow">
+          <span class="micro-label">Horological Homage Atelier • Est. 2026</span>
+        </div>
+        <h1 class="hero-title">Time Isn’t Bought.<br/><em>It’s Commanded.</em></h1>
+        <p class="hero-subtext">Precision-engineered homages built for those who appreciate horological architecture without the seven-figure markup.</p>
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn btn-primary">Explore Collection</a>
+          <a href="product.html?id=emp-001" class="btn btn-glass">View Flagship Diver</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>316L</strong>
+            <span>Surgical Steel</span>
+          </div>
+          <div class="metric-item">
+            <strong>4.8★</strong>
+            <span>2,800+ Reviews</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-watch-stage reveal revealed">
+        <div class="watch-stage-ring">
+          <div data-live-watch="hero" data-size="350"></div>
+          <div class="watch-live-caption" id="live-time-caption">00:00:00 IST • CALIBRATED</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <div><strong>2-Year Empirior Warranty</strong><span>Movement &amp; seal protection</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        <div><strong>Express Insured Delivery</strong><span>48–72 hrs pan-India dispatch</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
+        <div><strong>Cash on Delivery (COD)</strong><span>Inspect before you commit</span></div>
+      </div>
+      <div class="trust-item">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        <div><strong>7-Day Vault Exchange</strong><span>Zero-friction replacement</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="micro-label">Curated Collection</span>
+          <h2 class="section-title">Precision Homages</h2>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <span id="results-count" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-secondary);">12 Timepieces</span>
+          <select id="sort-select" class="select-field" style="width:auto; min-width:190px;">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="hairline-x" style="margin-bottom:32px;"></div>
+
+      <div class="catalog-layout">
+        <!-- Amazon-Speed Sidebar Filters -->
+        <aside class="glass-card filter-sidebar">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; font-size:0.9rem;">Filters</span>
+            <button class="btn-ghost" style="padding:0; font-size:0.75rem;" onclick="resetAllFilters()">Reset All</button>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Silhouette</div>
+            <label class="filter-option"><span><input type="checkbox" data-filter-category value="Diver" /> Diver</span></label>
+            <label class="filter-option"><span><input type="checkbox" data-filter-category value="Integrated" /> Integrated</span></label>
+            <label class="filter-option"><span><input type="checkbox" data-filter-category value="Chronograph" /> Chronograph</span></label>
+            <label class="filter-option"><span><input type="checkbox" data-filter-category value="Dress" /> Dress</span></label>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Movement</div>
+            <label class="filter-option"><span><input type="checkbox" data-filter-movement value="Automatic" /> Automatic</span></label>
+            <label class="filter-option"><span><input type="checkbox" data-filter-movement value="Meca-Quartz" /> Meca-Quartz</span></label>
+            <label class="filter-option"><span><input type="checkbox" data-filter-movement value="Quartz" /> Quartz</span></label>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Max Price</div>
+            <input type="range" id="price-range" min="4000" max="15000" step="500" value="15000" style="width:100%; accent-color:var(--accent-gold);" />
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary); margin-top:8px;">
+              <span>₹4,000</span>
+              <span id="price-range-val" style="color:var(--accent-gold);">₹15,000</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-option"><span><input type="checkbox" id="filter-instock" /> In Stock Only</span></label>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="catalog-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mid-Page Editorial Banner -->
+  <section class="editorial-banner reveal">
+    <div class="container">
+      <span class="micro-label" style="display:block; margin-bottom:16px;">Philosophy</span>
+      <blockquote class="editorial-quote">“Seconds belong to the world. Presence belongs to you.”</blockquote>
+    </div>
+  </section>
+
+  <!-- Craftsmanship Section -->
+  <section class="section" id="craftsmanship">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="micro-label">Material Discipline</span>
+          <h2 class="section-title">Sapphire clarity. 316L brushed steel. Every tick is a quiet flex.</h2>
+        </div>
+      </div>
+      <div class="craft-grid reveal">
+        <div class="glass-card craft-card">
+          <span class="craft-num">01 / OPTICS</span>
+          <h3>AR-Coated Sapphire</h3>
+          <p>Mohs 9 scratch-resistant sapphire crystal with inner anti-reflective coating keeps dials legible under harsh daylight.</p>
+        </div>
+        <div class="glass-card craft-card">
+          <span class="craft-num">02 / CHASSIS</span>
+          <h3>316L Surgical Steel</h3>
+          <p>Solid-link bracelets with chamfered edges and satin-brushed finishes deliver unmistakable wrist presence.</p>
+        </div>
+        <div class="glass-card craft-card">
+          <span class="craft-num">03 / CALIBRE</span>
+          <h3>Regulated Movements</h3>
+          <p>Every Miyota, Seiko NH35, and VK63 movement is pressure-tested and timed prior to insured dispatch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:12px;">EMPIRIOR<span>.</span></a>
+          <p style="font-size:0.85rem; color:var(--text-secondary); max-width:280px;">Empirior Horology — Iconic Silhouettes. Unapologetic Value.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <a href="#catalog">Divers &amp; GMT</a>
+          <a href="#catalog">Integrated Steel</a>
+          <a href="#catalog">Chronographs</a>
+          <a href="#catalog">Dress Silhouettes</a>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <a href="checkout.html">Express Shipping</a>
+          <a href="checkout.html">2-Year Warranty</a>
+          <a href="checkout.html">7-Day Vault Exchange</a>
+        </div>
+        <div class="footer-col">
+          <h4>Direct</h4>
+          <a href="mailto:concierge@empiriorwatches.in">concierge@empiriorwatches.in</a>
+          <a href="#">Jaipur • Mumbai • Delhi</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Empirior Watches. All rights reserved.</span>
+        <span>Matte Velvet Dark Edition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div>
+        <span class="micro-label">Your Selection</span>
+        <h3 style="font-family:var(--font-display); font-size:1.5rem;">Vault Cart</h3>
+      </div>
+      <button class="btn-icon" id="close-cart-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span style="font-size:0.85rem; color:var(--text-secondary);">Subtotal</span>
+        <strong id="cart-subtotal" style="font-family:var(--font-mono); font-size:1.25rem; font-variant-numeric:tabular-nums;">₹0</strong>
+      </div>
+      <div id="cart-savings" style="font-size:0.78rem; color:var(--status-in-stock); text-align:right;">Free Insured Shipping</div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quickview-modal">
+    <div class="modal-content">
+      <button class="btn-icon" onclick="closeQuickView()" style="position:absolute; top:16px; right:16px; z-index:10;" aria-label="Close">✕</button>
+      <div id="quickview-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

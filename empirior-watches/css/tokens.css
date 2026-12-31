@@ -1,0 +1,84 @@
+/* ==========================================================================
+   EMPIRIOR WATCHES — DESIGN SYSTEM TOKENS
+   Palette: "Matte Velvet Dark" (60% Espresso / 30% Cocoa / 10% Champagne Gold)
+   Grid: Strict 8-Point Spatial System
+   ========================================================================== */
+
+:root {
+  /* Color Palette — 60% Primary Canvas */
+  --bg-canvas: #1C1A19;
+  --bg-canvas-deep: #151312;
+
+  /* Color Palette — 30% Elevated Surfaces */
+  --surface-card: #262321;
+  --surface-elevated: #2F2B28;
+  --surface-glass: rgba(38, 35, 33, 0.72);
+  --surface-glass-heavy: rgba(28, 26, 25, 0.88);
+  --border-glass: rgba(200, 176, 143, 0.14);
+  --border-glass-strong: rgba(200, 176, 143, 0.28);
+  --border-subtle: rgba(234, 228, 220, 0.08);
+
+  /* Color Palette — 10% Primary Accent */
+  --accent-gold: #C8B08F;
+  --accent-gold-hover: #DFC9AA;
+  --accent-gold-soft: rgba(200, 176, 143, 0.12);
+  --accent-gold-glow: rgba(200, 176, 143, 0.24);
+
+  /* Text Hierarchy */
+  --text-primary: #EAE4DC;
+  --text-secondary: #A39A8F;
+  --text-muted: #6E665E;
+
+  /* Status Tints */
+  --status-in-stock: #8BA88E;
+  --status-in-stock-bg: rgba(139, 168, 142, 0.12);
+  --status-limited: #D4A373;
+  --status-limited-bg: rgba(212, 163, 115, 0.12);
+  --status-out: #C07A74;
+  --status-out-bg: rgba(192, 122, 116, 0.12);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Strict Type Scale */
+  --text-hero: clamp(2.8rem, 6vw, 5.2rem);
+  --text-section: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title: clamp(1.25rem, 2vw, 1.5rem);
+  --text-body: 0.95rem;
+  --text-sm: 0.85rem;
+  --text-micro: 0.72rem;
+
+  /* 8-Point Spatial Grid */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Motion & Weighted Easing */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 220ms var(--ease-luxury);
+  --transition-med: 420ms var(--ease-luxury);
+  --transition-slow: 750ms var(--ease-luxury);
+
+  /* Layout */
+  --container-max: 1400px;
+  --header-height: 72px;
+  --z-base: 1;
+  --z-grain: 9999;
+  --z-header: 100;
+  --z-drawer: 500;
+  --z-modal: 600;
+  --z-toast: 700;
+  --z-loader: 10000;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timepiece Specifications — Empirior Watches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="film-grain"></div>
+  <div class="ambient-orb ambient-orb-1"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">EMPIRIOR<span>.</span></a>
+      <nav class="header-nav">
+        <a href="index.html#catalog" class="nav-link hairline-hover">← Back to Catalog</a>
+        <a href="checkout.html" class="nav-link hairline-hover">Checkout</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon" data-open-cart aria-label="Cart">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="counter-badge" data-cart-count style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" id="pdp-root"></div>
+  </main>
+
+  <section class="section">
+    <div class="container">
+      <span class="micro-label">You May Also Command</span>
+      <h2 class="section-title" style="margin-bottom:24px;">Similar Silhouettes</h2>
+      <div class="product-grid" id="similar-grid"></div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h3 style="font-family:var(--font-display); font-size:1.5rem;">Vault Cart</h3>
+      <button class="btn-icon" id="close-cart-btn">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between;">
+        <span style="color:var(--text-secondary);">Subtotal</span>
+        <strong id="cart-subtotal" style="font-family:var(--font-mono);">₹0</strong>
+      </div>
+      <div id="cart-savings" style="font-size:0.78rem; color:var(--status-in-stock); text-align:right;"></div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "emp-001";
+      const product = WATCH_CATALOG.find(p => p.id === id) || WATCH_CATALOG[0];
+      AppState.addRecentlyViewed(product.id);
+      document.title = `${product.name} — Empirior Watches`;
+
+      const discount = getDiscountPercent(product.price, product.mrp);
+      const specsRows = Object.entries(product.specs).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+      const reviewsHtml = product.reviews.length
+        ? product.reviews.map(r => `
+            <div class="glass-card" style="padding:16px; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong style="font-size:0.9rem;">${r.author} <span style="color:var(--text-muted); font-weight:400;">• ${r.city}</span></strong>
+                <span style="font-family:var(--font-mono); color:var(--accent-gold); font-size:0.8rem;">${"★".repeat(r.rating)}</span>
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-secondary);">${r.comment}</p>
+            </div>`).join("")
+        : `<p style="color:var(--text-secondary); font-size:0.9rem;">No reviews yet. Be the first to review this timepiece.</p>`;
+
+      document.getElementById("pdp-root").innerHTML = `
+        <div class="pdp-grid">
+          <div class="pdp-gallery-main">
+            <img src="${product.image}" alt="${product.name}" onerror="this.src=FALLBACK_WATCH_SVG"/>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; gap:8px; align-items:center;">
+              ${getStockBadge(product.stock)}
+              <span class="badge badge-gold">${product.sku}</span>
+            </div>
+            <h1 style="font-family:var(--font-display); font-size:clamp(2rem, 3.5vw, 3rem); line-height:1.1;">${product.name}</h1>
+            <div style="font-size:0.9rem; color:var(--text-secondary);">${product.homage} • <span style="color:var(--accent-gold);">★ ${product.rating} (${product.reviewsCount} verified reviews)</span></div>
+            <div class="price-row" style="margin:8px 0;">
+              <span class="price-current" style="font-size:2rem;">${formatINR(product.price)}</span>
+              <span class="price-discount" style="font-size:0.95rem;">-${discount}% OFF</span>
+              <span class="price-mrp" style="font-size:1rem;">${formatINR(product.mrp)}</span>
+            </div>
+            <p style="color:var(--text-secondary); line-height:1.7;">${product.description}</p>
+            <div style="display:flex; gap:12px; margin:8px 0;">
+              <button class="btn btn-primary" style="flex:1;" onclick="AppState.addToCart('${product.id}'); openCartDrawer();" ${product.stock === "Out of Stock" ? "disabled" : ""}>
+                ${product.stock === "Out of Stock" ? "Restocking Soon" : "Add to Vault"}
+              </button>
+              <a href="checkout.html" class="btn btn-glass" onclick="AppState.addToCart('${product.id}');">Buy Now</a>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="micro-label">Technical Specifications</span>
+              <table class="pdp-specs-table">${specsRows}</table>
+            </div>
+            <div style="margin-top:24px;">
+              <span class="micro-label" style="display:block; margin-bottom:12px;">Collector Reviews</span>
+              ${reviewsHtml}
+            </div>
+          </div>
+        </div>`;
+
+      const similar = WATCH_CATALOG.filter(p => p.id !== product.id).slice(0, 3);
+      document.getElementById("similar-grid").innerHTML = similar.map(renderProductCard).join("");
+    });
+  </script>
+</body>
+</html>
